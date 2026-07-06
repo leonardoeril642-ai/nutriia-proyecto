@@ -1,0 +1,52 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2709
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww25400\viewh13000\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html>\
+<head>\
+    <title>NutriIA - Panel</title>\
+    <style>\
+        body \{ font-family: Arial, sans-serif; margin: 40px; background-color: #f4f7f6; \}\
+        .card \{ background: white; padding: 20px; border-radius: 8px; max-width: 600px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 20px; \}\
+        .btn-logout \{ color: #e74c3c; float: right; text-decoration: none; font-weight: bold; \}\
+        table \{ width: 100%; border-collapse: collapse; margin-top: 15px; \}\
+        th, td \{ border: 1px solid #ddd; padding: 10px; text-align: left; \}\
+        th \{ background-color: #34495e; color: white; \}\
+    </style>\
+</head>\
+<body>\
+    <div class="card">\
+        <a href="/logout" class="btn-logout">Cerrar Sesi\'f3n</a>\
+        <h2>Panel de: \{\{ user[1] \}\}</h2>\
+        <p><strong>Regi\'f3n:</strong> \{\{ user[3].capitalize() \}\}</p>\
+    </div>\
+\
+    <div class="card">\
+        <h3>Tu Historial de Dieta</h3>\
+        <table>\
+            <thead>\
+                <tr>\
+                    <th>Fecha</th>\
+                    <th>Peso (kg)</th>\
+                    <th>IMC</th>\
+                    <th>Sugerencia de la IA</th>\
+                </tr>\
+            </thead>\
+            <tbody>\
+                \{% for registro in historial %\}\
+                <tr>\
+                    <td>\{\{ registro[3] \}\}</td>\
+                    <td>\{\{ registro[0] \}\}</td>\
+                    <td>\{\{ registro[1] \}\}</td>\
+                    <td>\{\{ registro[2] \}\}</td>\
+                </tr>\
+                \{% endfor %\}\
+            </tbody>\
+        </table>\
+    </div>\
+</body>\
+</html>}
